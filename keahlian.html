@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keahlian - Muhammad Alfin Azizi</title>
+    <link rel="stylesheet" href="css/keahlian.css">
+    <script defer src="js/keahlian.js"></script>
+</head>
+<body>
+    <div class="background-shape"></div>
+    <main class="container">
+        <section class="column left">
+                        <h1>NETWORKING</h1>
+                        <img src="image/Network.png" alt="Networking" class="image">
+                        <p>
+                                Mempelajari dasar jaringan, konfigurasi router Mikrotik, dan memahami cara kerja perangkat jaringan.
+                        </p>
+                        <button class="info-btn" data-skill="networking">Info lebih lanjut</button>
+                </section>
+        <section class="column right">
+            <h1>SYSADMIN</h1>
+            <img src="image/Sysadmin.png" alt="Sysadmin" class="image">
+            <p>
+                Pengalaman menggunakan sistem operasi Debian dan Linux untuk administrasi server dan manajemen sistem.
+            </p>
+            <button class="info-btn" data-skill="sysadmin">Info lebih lanjut</button>
+        </section>
+    </main>
+
+    <button class="back-btn" id="btn-back">BACK</button>
+
+        <!-- modal for skill details -->
+        <div id="skill-modal" class="modal" aria-hidden="true">
+            <div class="modal-overlay"></div>
+            <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+                <button class="modal-close" aria-label="Close">✕</button>
+                <h2 id="modal-title"></h2>
+                <div id="modal-body"></div>
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

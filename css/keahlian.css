@@ -1,0 +1,196 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #3fa9f5, #00cec9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    color: #222;
+}
+
+/* Lengkungan dekoratif */
+.background-shape {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 250px;
+    background: white;
+    border-bottom-left-radius: 50% 20%;
+    border-bottom-right-radius: 50% 20%;
+    z-index: 0;
+    opacity: 0.8;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 85%;
+    max-width: 1100px;
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    border-radius: 20px;
+    padding: 40px;
+    gap: 40px;
+    z-index: 1;
+}
+
+.column {
+    flex: 1;
+    text-align: center;
+}
+
+.column h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.image {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    border-radius: 999px; /* make circular when square images used */
+    box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+    margin: 12px auto 18px auto;
+    display: block;
+}
+
+.column p {
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 10px;
+    padding: 0 10px;
+}
+
+.info {
+    color: #74b9ff;
+    font-style: italic;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.info:hover {
+    text-decoration: underline;
+}
+
+.back-btn {
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    background-color: rgba(0,0,0,0.9);
+    color: #fff;
+    padding: 12px 22px;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.18s ease, background-color 0.2s;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+    z-index: 40;
+}
+
+.back-btn:hover {
+        transform: translateY(-2px);
+        background-color: rgba(0,0,0,1);
+}
+
+/* info button inside skill cards */
+.info-btn {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 2px solid rgba(34,34,34,0.08);
+    background: linear-gradient(90deg,#ffffffcc,#ffffffaa);
+    color: #0b3b6f;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.12s;
+}
+.info-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+
+/* modal */
+.modal { display: none; position: fixed; inset: 0; z-index: 120; }
+.modal[aria-hidden="false"] { display: block; }
+.modal-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.45); }
+.modal-content {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    width: min(720px, 92vw); background: #fff; color: #222; border-radius: 12px;
+    padding: 22px 22px 18px 22px; box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+}
+.modal-close {
+    position: absolute; right: 12px; top: 10px; background: transparent; border: none; font-size: 20px; cursor: pointer;
+}
+.modal-content h2 { margin-top: 6px; margin-bottom: 10px; font-size: 1.3rem; }
+.modal-content p { color: #333; line-height: 1.5; }
+
+.modal-img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 0 12px 0;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+
+/* Gallery layout: side-by-side on desktop, stacked on mobile */
+.modal-img-gallery {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    justify-content: center;
+}
+.modal-img-gallery img.modal-img {
+    max-width: 360px; /* moderate size */
+    width: 48%;
+}
+@media (max-width: 700px) {
+    .modal-img-gallery img.modal-img {
+        width: 100%;
+        max-width: 100%;
+    }
+    .modal-content {
+        padding: 16px;
+    }
+}
+
+/* Add a small fade-in animation for content */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.container, .skill-block {
+    animation: fadeInUp 420ms ease both;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding-bottom: 100px; /* give space so fixed back button doesn't cover content */
+    }
+
+    .column {
+        width: 100%;
+    }
+
+    .image {
+        max-width: 180px;
+    }
+    .back-btn {
+        position: fixed;
+        right: 18px;
+        bottom: 14px;
+    }
+}
